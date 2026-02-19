@@ -8,13 +8,34 @@ interface RegisterProps {
 
 export default function Registe({ showRegister }: RegisterProps) {
   return (
-    <div className="min-h-screen bg-[#561C24] flex items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen  bg-[#561C24] flex items-center justify-center relative overflow-hidden">
       {/* Background decorative elements */}
       <motion.div
         className="absolute inset-0 bg-gradient-to-br from-[#6D2932]/30 to-[#561C24] opacity-50"
         animate={{ scale: [1, 1.1, 1] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
+      <div className="absolute inset-0 pointer-events-none">
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            initial={{ y: "100vh", opacity: 0 }}
+            animate={{ y: "-10vh", opacity: [0, 1, 0] }}
+            transition={{
+              duration: 5 + i,
+              repeat: Infinity,
+              delay: i * 2,
+              ease: "linear",
+            }}
+            className="absolute text-pink-300/40"
+            style={{ left: `${i * 20}%`, fontSize: `${i + 1}rem` }}
+          >
+            {/** circular svg */}
+            <div className="w-6 h-6 rounded-full bg-pink-300/40"></div>
+            
+          </motion.div>
+        ))}
+      </div>
 
       <div className="container mx-auto px-4 flex items-center justify-between max-w-6xl relative z-10">
         {/* Welcome Text Section */}
@@ -49,7 +70,7 @@ export default function Registe({ showRegister }: RegisterProps) {
           initial={{ rotateY: showRegister ? -15 : 15, opacity: 0, scale: 0.9 }}
           animate={{ rotateY: 0, opacity: 1, scale: 1 }}
           transition={{ type: "spring", stiffness: 160, damping: 20 }}
-          className="w-full max-w-md bg-[#E8D8C4] rounded-2xl shadow-2xl p-8 lg:p-10"
+          className="w-full max-w-md bg-[#E8D8C4] rounded-2xl shadow-2xl p-6 lg:p-8"
           style={{ transformStyle: "preserve-3d" }}
         >
           <motion.h2
@@ -136,9 +157,9 @@ export default function Registe({ showRegister }: RegisterProps) {
               className="bg-white border-[#C7B7A3] focus:border-[#6D2932] focus:ring-[#6D2932] text-[#561C24] placeholder:text-[#C7B7A3]"
             />
             <Input
-              label="Confirm Email"
-              placeholder="Confirm your email"
-              type="email"
+              label="Confirm Password"
+              placeholder="Confirm your password"
+              type="password"
               className="bg-white border-[#C7B7A3] focus:border-[#6D2932] focus:ring-[#6D2932] text-[#561C24] placeholder:text-[#C7B7A3]"
             />
             <Input
@@ -150,7 +171,7 @@ export default function Registe({ showRegister }: RegisterProps) {
 
             {/* Forgot Password Link */}
             <div className="text-right">
-              <a href="#" className="text-sm text-[#6D2932] hover:text-[#561C24] font-medium transition-colors">
+              <a href="/forgot-password" className="text-sm text-[#6D2932] hover:text-[#561C24] font-medium transition-colors">
                 Forgot password?
               </a>
             </div>
@@ -167,9 +188,9 @@ export default function Registe({ showRegister }: RegisterProps) {
 
             {/* Sign Up Link */}
             <p className="text-center text-sm text-[#6D2932] mt-4">
-              Don't have an account?{" "}
-              <a href="#" className="font-bold text-[#561C24] hover:underline transition-all">
-                Sign up
+              Already have an account?{" "}
+              <a href="/login" className="font-bold text-[#561C24] hover:underline transition-all">
+                Sign in
               </a>
             </p>
           </motion.div>

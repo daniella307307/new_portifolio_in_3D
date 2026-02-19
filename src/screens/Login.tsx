@@ -15,6 +15,27 @@ export default function Login({ showLogin }: LoginProps) {
         animate={{ scale: [1, 1.1, 1] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
+      <div className="absolute inset-0 pointer-events-none">
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            initial={{ y: "100vh", opacity: 0 }}
+            animate={{ y: "-10vh", opacity: [0, 1, 0] }}
+            transition={{
+              duration: 5 + i,
+              repeat: Infinity,
+              delay: i * 2,
+              ease: "linear",
+            }}
+            className="absolute text-pink-300/40"
+            style={{ left: `${i * 20}%`, fontSize: `${i + 1}rem` }}
+          >
+              {/** circular svg */}
+            <div className="w-6 h-6 rounded-full bg-pink-300/40"></div>
+            
+          </motion.div>
+        ))}
+      </div>
 
       <div className="container mx-auto px-6 flex items-center justify-between max-w-6xl relative z-10">
         {/* Welcome Text Section */}
@@ -138,7 +159,7 @@ export default function Login({ showLogin }: LoginProps) {
 
             {/* Forgot Password Link */}
             <div className="text-right">
-              <a href="#" className="text-sm text-[#6D2932] hover:text-[#561C24] font-medium transition-colors">
+              <a href="/forgot-password" className="text-sm text-[#6D2932] hover:text-[#561C24] font-medium transition-colors">
                 Forgot password?
               </a>
             </div>
@@ -156,7 +177,7 @@ export default function Login({ showLogin }: LoginProps) {
             {/* Sign Up Link */}
             <p className="text-center text-sm text-[#6D2932] mt-4">
               Don't have an account?{" "}
-              <a href="#" className="font-bold text-[#561C24] hover:underline transition-all">
+              <a href="/sign-up" className="font-bold text-[#561C24] hover:underline transition-all">
                 Sign up
               </a>
             </p>
